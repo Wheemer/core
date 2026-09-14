@@ -30,7 +30,7 @@ async def _async_get_alerts(call: ServiceCall) -> dict[str, Any]:
     )
 
     ec: ECWeather | None = entry.runtime_data.weather_coordinator.ec_data
-    if ec is None:
+    if ec is None or not entry.runtime_data.weather_coordinator.last_update_success:
         raise HomeAssistantError(
             translation_domain=DOMAIN,
             translation_key="not_connected",

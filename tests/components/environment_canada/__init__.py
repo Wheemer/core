@@ -50,8 +50,10 @@ def build_mocks(ec_data) -> tuple[MagicMock, MagicMock, MagicMock]:
 
 async def init_integration(
     hass: HomeAssistant,
-    ec_data,
+    ec_data: dict[str, Any],
     options: dict[str, Any] | None = None,
+    *,
+    wait_background_tasks: bool = True,
 ) -> MockConfigEntry:
     """Set up the Environment Canada integration in Home Assistant."""
     config_entry = MockConfigEntry(
@@ -80,6 +82,6 @@ async def init_integration(
         ),
     ):
         await hass.config_entries.async_setup(config_entry.entry_id)
-        await hass.async_block_till_done()
+        await hass.async_block_till_done(wait_background_tasks=wait_background_tasks)
 
     return config_entry

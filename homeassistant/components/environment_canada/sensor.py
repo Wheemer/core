@@ -304,14 +304,11 @@ class ECBaseSensorEntity[DataT: ECDataType](
 class ECSensorEntity[DataT: ECDataType](ECBaseSensorEntity[DataT]):
     """Environment Canada sensor for conditions."""
 
-    def __init__(
-        self,
-        coordinator: ECDataUpdateCoordinator[DataT],
-        description: ECSensorEntityDescription,
-    ) -> None:
-        """Initialize the sensor."""
-        super().__init__(coordinator, description)
-        self._attr_extra_state_attributes = {
+    @property
+    @override
+    def extra_state_attributes(self) -> dict[str, Any]:
+        """Read metadata after the deferred refresh has populated it."""
+        return {
             ATTR_LOCATION: self._ec_data.metadata.location,
             ATTR_STATION: self._ec_data.metadata.station,
         }
